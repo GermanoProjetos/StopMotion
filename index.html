@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Estúdio da Íris</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👁️%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- fundo decorativo -->
+  <div class="fundo" aria-hidden="true">
+    <div class="holofote"></div>
+    <div class="fita-deco cima"></div>
+    <div class="fita-deco baixo"></div>
+  </div>
+
+  <!-- ============ TELA: ESPERA ============ -->
+  <section class="tela ativa" id="tela-espera">
+    <h1 class="titulo" id="titulo-espera"></h1>
+    <p class="convite" id="convite-espera"></p>
+  </section>
+
+  <!-- ============ TELA: APRESENTAÇÃO ============ -->
+  <section class="tela" id="tela-intro">
+    <button class="botao botao-pequeno pular" id="pular-intro" type="button">Pular ⏭</button>
+    <div class="demo" id="demo">
+      <div class="demo-tira" id="demo-tira"></div>
+      <div class="demo-tela" id="demo-tela">
+        <canvas id="demo-canvas" width="640" height="360"></canvas>
+        <div class="demo-contador" id="demo-contador"></div>
+        <div class="demo-fps" id="demo-fps"></div>
+      </div>
+    </div>
+    <div class="dica-toque" id="dica-intro">toque para continuar ▶</div>
+  </section>
+
+  <!-- ============ TELA: ESTÚDIO (tutorial + editor) ============ -->
+  <section class="tela" id="tela-estudio">
+    <div class="estudio-palco">
+      <div class="palco moldura" id="palco">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="sombra" width="960" height="540"></canvas>
+        <canvas id="previa" width="960" height="540"></canvas>
+        <div class="flash" id="flash"></div>
+        <div class="aviso-camera escondido" id="aviso-camera"></div>
+        <div class="selo-rec"><span class="bolinha"></span> AO VIVO</div>
+        <div class="contador-quadros" id="contador-quadros"></div>
+      </div>
+    </div>
+
+    <div class="estudio-lado">
+      <div class="lugar-mascote"></div>
+      <div class="controles">
+        <button class="botao-foto" id="botao-foto" type="button" aria-label="Tirar foto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="currentColor"/><circle cx="12" cy="13" r="3.8" fill="#c92a3f"/><circle cx="12" cy="13" r="2" fill="currentColor" opacity=".6"/></svg>
+        </button>
+        <div class="linha-botoes">
+          <button class="botao botao-roxo" id="botao-sombra" type="button">
+            <span class="icone-sombra"></span> Sombra
+          </button>
+        </div>
+        <button class="botao botao-verde botao-grande" id="botao-assistir" type="button">▶ Assistir</button>
+      </div>
+    </div>
+
+    <div class="estudio-fita">
+      <div class="fita" id="fita"></div>
+      <div class="desfazer escondido" id="desfazer">
+        <button class="botao botao-amarelo" type="button">↩ Desfazer</button>
+      </div>
+    </div>
+    <button class="botao botao-pequeno pular" id="pular-tutorial" type="button">Pular ⏭</button>
+  </section>
+
+  <!-- ============ TELA: CINEMA ============ -->
+  <section class="tela" id="tela-cinema">
+    <div class="cinema-palco">
+      <div class="palco moldura cinema-tela">
+        <canvas id="cinema-canvas" width="960" height="540"></canvas>
+        <div class="cinema-progresso"><div id="cinema-barra"></div></div>
+      </div>
+      <div class="velocidade">
+        <span class="bicho" aria-hidden="true">🐢</span>
+        <input type="range" id="fps" aria-label="Velocidade">
+        <span class="bicho" aria-hidden="true">🐇</span>
+        <div class="velocidade-rotulo" id="fps-rotulo"></div>
+      </div>
+    </div>
+    <div class="estudio-lado">
+      <div class="lugar-mascote"></div>
+      <div class="controles">
+        <button class="botao botao-amarelo botao-grande" id="botao-pausa" type="button">⏸ Pausar</button>
+        <button class="botao botao-roxo botao-grande" id="botao-editar" type="button">✏️ Editar</button>
+        <button class="botao botao-vermelho" id="botao-novo" type="button">✨ Filme novo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- mascote (passeia entre as telas) -->
+  <div id="mascote" class="mascote pose-centro"></div>
+
+  <!-- ============ JANELAS ============ -->
+  <div class="janela escondido" id="janela-ainda">
+    <div class="janela-caixa">
+      <div class="anel"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="anel-fundo"/><circle cx="50" cy="50" r="44" class="anel-tempo" id="anel-tempo"/></svg><span id="ainda-num"></span></div>
+      <h2 id="ainda-titulo"></h2>
+      <p id="ainda-sub"></p>
+    </div>
+  </div>
+
+  <div class="janela escondido" id="janela-novo">
+    <div class="janela-caixa">
+      <h2 id="novo-texto"></h2>
+      <div class="linha-botoes">
+        <button class="botao botao-roxo botao-grande" id="novo-nao" type="button">Não</button>
+        <button class="botao botao-vermelho botao-grande" id="novo-sim" type="button">Sim</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="contagem escondido" id="contagem"><canvas id="contagem-canvas" width="400" height="400"></canvas></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/falas.js"></script>
+  <script src="js/som.js"></script>
+  <script src="js/mascote.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/quadros.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
