@@ -487,3 +487,7 @@ input[type=range]::-moz-range-thumb {
 
 /* fim do tutorial: some com os controles para o balão respirar */
 .tutorial-fim .controles { visibility: hidden; }
+
+/* "Filme novo" e "Terminar" dividem a largura da coluna */
+.controles .linha-botoes { gap: 1.2vh; }
+.controles .linha-botoes .botao { flex: 1 1 0; min-width: 0; padding: 1.4vh 1vh; font-size: calc(2.3 * var(--u)); }

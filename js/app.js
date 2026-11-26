@@ -629,19 +629,37 @@
     iniciarEditor(false);
   });
 
+  // janela de confirmação usada por "Filme novo" e "Terminar"
+  let acaoConfirmar = null;
+  function confirmar(texto, acao) {
+    acaoConfirmar = acao;
+    $("#novo-texto").textContent = texto;
+    $("#janela-novo").classList.remove("escondido");
+  }
+
   $("#botao-novo").addEventListener("click", () => {
     Som.tocar("toque");
-    $("#novo-texto").textContent = F.novoFilmeConfirma;
-    $("#janela-novo").classList.remove("escondido");
+    confirmar(F.novoFilmeConfirma, () => {
+      Som.tocar("apagar");
+      iniciarEditor(true);
+    });
+  });
+  $("#botao-terminar").addEventListener("click", () => {
+    Som.tocar("toque");
+    confirmar(F.terminarConfirma, () => {
+      Som.tocar("vitoria");
+      iniciarEspera();
+    });
   });
   $("#novo-nao").addEventListener("click", () => {
     Som.tocar("toque");
     $("#janela-novo").classList.add("escondido");
   });
   $("#novo-sim").addEventListener("click", () => {
-    Som.tocar("apagar");
     $("#janela-novo").classList.add("escondido");
-    iniciarEditor(true);
+    const acao = acaoConfirmar;
+    acaoConfirmar = null;
+    if (acao) acao();
   });
 
   // ============ INATIVIDADE ============

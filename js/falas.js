@@ -59,6 +59,7 @@ window.FALAS = {
   aindaAi: "Ainda está aí?",
   aindaAiSub: "Toque na tela para continuar",
   novoFilmeConfirma: "Começar um filme novo? Este vai ser apagado.",
+  terminarConfirma: "Terminar e voltar para o início? Seu filme vai ser apagado.",
 
   semCamera: "Câmera não encontrada 😵 Chame alguém da equipe!",
 };
