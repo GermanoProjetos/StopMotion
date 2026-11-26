@@ -14,7 +14,7 @@ próprio filme.
 Abre o Chromium em tela cheia (modo quiosque), já com a câmera liberada.
 **Para sair do quiosque:** `Alt+F4`.
 
-Para testar sem quiosque: `python3 -m http.server 8765` nesta pasta e abra
+Para testar sem quiosque: `python3 servidor.py` nesta pasta e abra
 `http://localhost:8765` no navegador. (A câmera **não** funciona abrindo o
 `index.html` direto pelo arquivo; precisa ser via `localhost`.)
 
